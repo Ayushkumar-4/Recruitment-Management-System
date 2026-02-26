@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>REMS</h1>
+                <p>Recruitment System</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showPage('candidates')">Candidates</a></li>
+                <li><a href="#" onclick="showPage('jobs')">Jobs</a></li>
+                <li><a href="#" onclick="showPage('applications')">Applications</a></li>
+                <li><a href="#" onclick="showPage('shortlist')">Shortlist</a></li>
+                <li><a href="#" onclick="showPage('reports')">Reports</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-info">
+                    <span id="stats"></span>
+                </div>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <div id="dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total Candidates</h3>
+                        <p id="stat-candidates">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Job Openings</h3>
+                        <p id="stat-jobs">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Applications</h3>
+                        <p id="stat-applications">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Shortlisted</h3>
+                        <p id="stat-shortlisted">0</p>
+                    </div>
+                </div>
+                <div class="dashboard-section">
+                    <h2>Recent Activity</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Count</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-table">
+                            <tr>
+                                <td colspan="3">No recent activity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CANDIDATES PAGE -->
+            <div id="candidates" class="page">
+                <div class="section-header">
+                    <h2>Candidate Management</h2>
+                    <button class="btn btn-primary" onclick="toggleAddCandidateForm()">Add Candidate</button>
+                </div>
+
+                <div id="addCandidateForm" class="form-container" style="display: none;">
+                    <h3>Add New Candidate</h3>
+                    <form onsubmit="addCandidate(event)">
+                        <input type="text" id="candidateName" placeholder="Full Name" required>
+                        <input type="text" id="candidateSkills" placeholder="Skills (comma-separated)" required>
+                        <input type="number" id="candidateExperience" placeholder="Experience (years)" required min="0">
+                        <input type="number" id="candidateScore" placeholder="Score (0-100)" required min="0" max="100">
+                        <button type="submit" class="btn btn-success">Add Candidate</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleAddCandidateForm()">Cancel</button>
+                    </form>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="candidateSearchId" placeholder="Search by Candidate ID">
+                    <input type="text" id="skillSearch" placeholder="Search by Skill">
+                    <button class="btn btn-info" onclick="searchCandidates()">Search</button>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Skills</th>
+                            <th>Experience</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidatesTable"></tbody>
+                </table>
+            </div>
+
+            <!-- JOBS PAGE -->
+            <div id="jobs" class="page">
+                <div class="section-header">
+                    <h2>Job Management</h2>
+                    <button class="btn btn-primary" onclick="toggleAddJobForm()">Add Job</button>
+                </div>
+
+                <div id="addJobForm" class="form-container" style="display: none;">
+                    <h3>Add New Job</h3>
+                    <form onsubmit="addJob(event)">
+                        <input type="text" id="jobTitle" placeholder="Job Title" required>
+                        <input type="text" id="jobSkills" placeholder="Required Skills (comma-separated)" required>
+                        <input type="number" id="jobExperience" placeholder="Min Experience (years)" required min="0">
+                        <input type="number" id="jobPositions" placeholder="Number of Positions" required min="1">
+                        <button type="submit" class="btn btn-success">Add Job</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleAddJobForm()">Cancel</button>
+                    </form>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Required Skills</th>
+                            <th>Min Experience</th>
+                            <th>Positions</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobsTable"></tbody>
+                </table>
+            </div>
+
+            <!-- APPLICATIONS PAGE -->
+            <div id="applications" class="page">
+                <div class="section-header">
+                    <h2>Application Tracking</h2>
+                    <button class="btn btn-primary" onclick="toggleApplyForm()">New Application</button>
+                </div>
+
+                <div id="applyForm" class="form-container" style="display: none;">
+                    <h3>Create New Application</h3>
+                    <form onsubmit="createApplication(event)">
+                        <input type="number" id="appCandidateId" placeholder="Candidate ID" required>
+                        <input type="number" id="appJobId" placeholder="Job ID" required>
+                        <button type="submit" class="btn btn-success">Apply</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleApplyForm()">Cancel</button>
+                    </form>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Candidate ID</th>
+                            <th>Job ID</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th>Interview Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTable"></tbody>
+                </table>
+            </div>
+
+            <!-- SHORTLIST PAGE -->
+            <div id="shortlist" class="page">
+                <div class="section-header">
+                    <h2>Shortlisting Panel</h2>
+                    <button class="btn btn-primary" onclick="toggleShortlistForm()">Add to Shortlist</button>
+                </div>
+
+                <div id="shortlistForm" class="form-container" style="display: none;">
+                    <h3>Add Candidate to Shortlist</h3>
+                    <form onsubmit="addToShortlist(event)">
+                        <input type="number" id="shortlistCandidateId" placeholder="Candidate ID" required>
+                        <button type="submit" class="btn btn-success">Shortlist</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleShortlistForm()">Cancel</button>
+                    </form>
+                </div>
+
+                <div class="shortlist-container">
+                    <h3>Top Candidates (Ranked by Score)</h3>
+                    <div id="shortlistCards" class="card-container"></div>
+                </div>
+            </div>
+
+            <!-- REPORTS PAGE -->
+            <div id="reports" class="page">
+                <div class="section-header">
+                    <h2>Reports & Analytics</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-section">
+                        <h3>Candidates by Score (Sorted)</h3>
+                        <button class="btn btn-info" onclick="generateSortedReport()">Generate Report</button>
+                        <div id="sortedReport"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>Recruiter Hierarchy</h3>
+                        <button class="btn btn-info" onclick="generateHierarchyReport()">View Hierarchy</button>
+                        <div id="hierarchyReport"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>System Statistics</h3>
+                        <button class="btn btn-info" onclick="generateStatisticsReport()">Refresh Stats</button>
+                        <div id="statisticsReport"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
